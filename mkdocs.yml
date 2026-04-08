@@ -1,0 +1,106 @@
+site_name: Campfire 🔥
+site_description: Free programming courses for everyone
+site_url: https://notpeje.github.io/campfire/
+repo_url: https://github.com/notpeje/campfire
+repo_name: notpeje/campfire
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  language: fr
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Mode clair
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Mode sombre
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/notpeje/campfire
+    - icon: fontawesome/solid/mug-hot
+      link: https://ko-fi.com/notpeje
+      name: Support on Ko-fi
+  alternate:
+    - name: Français
+      link: /campfire/
+      lang: fr
+    - name: English
+      link: /campfire/en/
+      lang: en
+    - name: Español
+      link: /campfire/es/
+      lang: es
+    - name: Italiano
+      link: /campfire/it/
+      lang: it
+    - name: Deutsch
+      link: /campfire/de/
+      lang: de
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - tables
+  - attr_list
+  - md_in_html
+
+plugins:
+  - search:
+      lang: fr
+  - minify:
+      minify_html: true
+
+nav:
+  - Accueil: index.md
+  - Python:
+    - python/index.md
+    - Premiers pas:
+      - python/premiers-pas/index.md
+      - Installation: python/premiers-pas/installation.md
+      - Premier script: python/premiers-pas/premier-script.md
+    - Les fondamentaux:
+      - python/fondamentaux/index.md
+      - Variables et types: python/fondamentaux/variables.md
+      - Conditions: python/fondamentaux/conditions.md
+      - Boucles: python/fondamentaux/boucles.md
+      - Fonctions: python/fondamentaux/fonctions.md
+    - Structures de données:
+      - python/structures-de-donnees/index.md
+      - Listes: python/structures-de-donnees/listes.md
+      - Dictionnaires: python/structures-de-donnees/dictionnaires.md
+      - Tuples et sets: python/structures-de-donnees/tuples-sets.md
+    - Fichiers et modules:
+      - python/fichiers-et-modules/index.md
+      - Lire et écrire des fichiers: python/fichiers-et-modules/fichiers.md
+      - Modules et pip: python/fichiers-et-modules/modules.md
+    - POO:
+      - python/poo/index.md
+      - Classes et objets: python/poo/classes.md
+      - Héritage: python/poo/heritage.md
+      - Encapsulation: python/poo/encapsulation.md
