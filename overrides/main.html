@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+  // Détection automatique de la langue au premier chargement
+  (function () {
+    var base = "/campfire";
+    var supported = { en: true, es: true, it: true, de: true };
+    var path = window.location.pathname;
+
+    // Ne redirige que si on est sur la version française (racine)
+    var alreadyLocalized = Object.keys(supported).some(function (lang) {
+      return path.startsWith(base + "/" + lang + "/");
+    });
+
+    if (!alreadyLocalized && !sessionStorage.getItem("lang-redirected")) {
+      sessionStorage.setItem("lang-redirected", "1");
+      var lang = (navigator.language || navigator.userLanguage || "fr").slice(0, 2).toLowerCase();
+      var target = supported[lang] ? lang : (lang === "fr" ? null : "en");
+      if (target) {
+        var newPath = path.replace(base, base + "/" + target);
+        window.location.replace(newPath);
+      }
+    }
+  })();
+
+  // Bouton Ko-fi dans la sidebar droite
+  document.addEventListener("DOMContentLoaded", function () {
+    var toc = document.querySelector(".md-sidebar--secondary .md-sidebar__scrollwrap");
+    if (toc) {
+      var btn = document.createElement("div");
+      btn.style.cssText = "text-align:center; padding: 0.75rem 0 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 0.75rem;";
+      btn.innerHTML = '<a href="https://ko-fi.com/notpeje" target="_blank"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy Me a Coffee at ko-fi.com" style="height:32px; width:auto; display:inline-block;"></a>';
+      toc.insertBefore(btn, toc.firstChild);
+    }
+  });
+</script>
+{% endblock %}
